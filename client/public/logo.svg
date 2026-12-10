@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mtGradLogo" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22E568" />
+      <stop offset="55%" stop-color="#1DB954" />
+      <stop offset="100%" stop-color="#0A7A33" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#mtGradLogo)" />
+  <rect x="16" y="27" width="4.8" height="13" rx="2.4" fill="#090909" />
+  <rect x="24" y="19" width="4.8" height="27" rx="2.4" fill="#090909" />
+  <rect x="32" y="23" width="4.8" height="21" rx="2.4" fill="#090909" />
+  <rect x="40" y="16" width="4.8" height="29" rx="2.4" fill="#090909" />
+</svg>

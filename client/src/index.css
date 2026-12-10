@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.34);
+  }
+}
+
+input[type='range'].mood-range {
+  accent-color: #1DB954;
+}
+
+@keyframes eqPulse1 {
+  0%, 100% { height: 28%; }
+  50% { height: 95%; }
+}
+@keyframes eqPulse2 {
+  0%, 100% { height: 85%; }
+  50% { height: 32%; }
+}
+@keyframes eqPulse3 {
+  0%, 100% { height: 45%; }
+  50% { height: 100%; }
+}
+@keyframes eqPulse4 {
+  0%, 100% { height: 70%; }
+  50% { height: 25%; }
+}
+
+.eq-bar-1 {
+  animation: eqPulse1 0.85s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eqPulse2 0.72s ease-in-out infinite;
+}
+.eq-bar-3 {
+  animation: eqPulse3 0.95s ease-in-out infinite;
+}
+.eq-bar-4 {
+  animation: eqPulse4 0.65s ease-in-out infinite;
+}

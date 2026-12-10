@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Build outputs
+client/dist/
+dist/
+build/
+
+# Logs & OS clutter
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor & temp caches
+.vscode/
+.idea/
+.vite/
+*.local

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MoodTunes — Mood-Driven Music Discovery &amp; Smart Playlists</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              spotifyBg: '#121212',
+              spotifyPanel: '#181818',
+              spotifyCard: '#242424',
+              spotifyAccent: '#1DB954',
+              spotifyAccentHover: '#1ED760',
+            },
+            fontFamily: {
+              sans: [
+                'Inter',
+                'system-ui',
+                '-apple-system',
+                'BlinkMacSystemFont',
+                'Segoe UI',
+                'Roboto',
+                'sans-serif',
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-[#121212] text-white font-sans antialiased selection:bg-[#1DB954] selection:text-black">
+    <!-- Top Header & Navigation -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#121212]/90 backdrop-blur-md">
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
+        aria-label="Primary Navigation"
+      >
+        <a
+          href="#top"
+          class="flex items-center gap-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+        >
+          <img
+            src="/favicon.svg"
+            alt="MoodTunes Logo"
+            class="h-9 w-9 rounded-xl shadow-lg shadow-[#1DB954]/20"
+          />
+          <span class="text-xl font-extrabold tracking-tight text-white">
+            Mood<span class="text-[#1DB954]">Tunes</span>
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-300">
+          <a
+            href="#features"
+            class="hover:text-white transition rounded px-1 py-0.5 focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+          >
+            Features
+          </a>
+          <a
+            href="#mood-picker"
+            class="hover:text-white transition rounded px-1 py-0.5 focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+          >
+            Quick Mood Picker
+          </a>
+          <a
+            href="#feedback"
+            class="hover:text-white transition rounded px-1 py-0.5 focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+          >
+            Feedback
+          </a>
+          <a
+            href="http://localhost:5173"
+            class="inline-flex items-center gap-2 rounded-full bg-[#1DB954] px-5 py-2 text-sm font-bold text-black hover:bg-[#1ED760] transition focus:outline-none focus:ring-2 focus:ring-white"
+          >
+            Open Web App
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#181818] p-2 text-neutral-200 hover:bg-[#282828] md:hidden focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+        >
+          <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#181818] px-4 py-4 md:hidden">
+        <div class="flex flex-col gap-3 text-sm font-medium text-neutral-200">
+          <a href="#features" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-[#282828]">Features</a>
+          <a href="#mood-picker" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-[#282828]">Quick Mood Picker</a>
+          <a href="#feedback" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-[#282828]">Feedback</a>
+          <a
+            href="http://localhost:5173"
+            class="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#1DB954] px-5 py-2.5 font-bold text-black hover:bg-[#1ED760]"
+          >
+            Launch MoodTunes App →
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#1DB954]/15 via-[#121212] to-[#121212]">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center gap-2 rounded-full border border-[#1DB954]/40 bg-[#1DB954]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1DB954]">
+                Smart Mood Playlist Engine
+              </span>
+              <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Music that matches your <span class="text-[#1DB954]">exact vibe</span> in one click.
+              </h1>
+              <p class="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-300">
+                Stop scrolling endless generic charts. Pick a mood — Happy, Sad, Workout, Study, Relax, or Party —
+                instantly generate a tailored playlist, reorder tracks with drag-and-drop, and bulk-curate your library.
+              </p>
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="http://localhost:5173"
+                  class="inline-flex items-center gap-2 rounded-full bg-[#1DB954] px-7 py-3.5 text-base font-bold text-black shadow-lg shadow-[#1DB954]/25 hover:bg-[#1ED760] transition focus:outline-none focus:ring-2 focus:ring-white"
+                >
+                  Open MoodTunes React App
+                </a>
+                <a
+                  href="#mood-picker"
+                  class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#181818] px-6 py-3.5 text-base font-semibold text-white hover:bg-[#282828] transition focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+                >
+                  Try Live Mood Picker
+                </a>
+              </div>
+            </div>
+
+            <!-- Semantic Aside Callout -->
+            <aside class="lg:col-span-5" aria-label="Quick Start & Demo Account">
+              <div class="rounded-2xl border border-white/10 bg-[#181818] p-6 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                  <h2 class="text-lg font-bold text-white">Ready-to-Explore Demo</h2>
+                  <span class="rounded-full bg-[#1DB954]/20 px-2.5 py-0.5 text-xs font-semibold text-[#1DB954]">
+                    MERN Stack
+                  </span>
+                </div>
+                <p class="mt-4 text-sm text-neutral-300">
+                  Sign into the React app with pre-seeded playlists, 36+ tracks across 6 moods, and analytics ready out of the box:
+                </p>
+                <dl class="mt-4 space-y-2 rounded-xl bg-[#121212] p-4 text-sm border border-white/5">
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-neutral-400">Email</dt>
+                    <dd class="font-mono text-white">demo@moodtunes.com</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-neutral-400">Password</dt>
+                    <dd class="font-mono text-white">Demo@123</dd>
+                  </div>
+                </dl>
+                <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+                  <div class="rounded-xl bg-[#242424] p-3">
+                    <p class="text-xl font-extrabold text-[#1DB954]">6</p>
+                    <p class="text-xs text-neutral-400">Curated Moods</p>
+                  </div>
+                  <div class="rounded-xl bg-[#242424] p-3">
+                    <p class="text-xl font-extrabold text-white">36+</p>
+                    <p class="text-xs text-neutral-400">Tagged Tracks</p>
+                  </div>
+                  <div class="rounded-xl bg-[#242424] p-3">
+                    <p class="text-xl font-extrabold text-white">DnD</p>
+                    <p class="text-xs text-neutral-400">Bulk Curation</p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Cards Grid -->
+      <section id="features" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-bold tracking-tight text-white">Why MoodTunes?</h2>
+          <p class="mt-2 text-neutral-400">
+            Designed to solve mood-less discovery and tedious one-by-one playlist editing.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <article class="rounded-2xl border border-white/10 bg-[#181818] p-6 hover:bg-[#202020] transition">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1DB954]/15 text-[#1DB954]" aria-hidden="true">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8a2 2 0 001.3 1.3L21 12l-5.8 1.9a2 2 0 00-1.3 1.3L12 21l-1.9-5.8a2 2 0 00-1.3-1.3L3 12l5.8-1.9a2 2 0 001.3-1.3L12 3z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Mood-First Discovery</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+              Select how you feel right now and let MoodTunes assemble a smart mix tagged specifically for that vibe.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-[#181818] p-6 hover:bg-[#202020] transition">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1DB954]/15 text-[#1DB954]" aria-hidden="true">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Drag &amp; Drop Reordering</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+              Shape the flow of every playlist effortlessly using native HTML5 drag-and-drop and keyboard track controls.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-[#181818] p-6 hover:bg-[#202020] transition">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1DB954]/15 text-[#1DB954]" aria-hidden="true">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Instant Bulk Removal</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+              Check multiple tracks and clean up your playlist in a single atomic request instead of deleting one by one.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-[#181818] p-6 hover:bg-[#202020] transition">
+            <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1DB954]/15 text-[#1DB954]" aria-hidden="true">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 16v-5m5 5V7m5 9v-3" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Listening Analytics</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+              Track your most-played moods, top genres, saved library drafts, and recent plays on a live dashboard.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live Quick Mood Picker (Vanilla JS + Fetch API) -->
+      <section id="mood-picker" class="border-y border-white/10 bg-[#161616] py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 class="text-3xl font-bold tracking-tight text-white">Quick Mood Picker</h2>
+              <p class="mt-2 text-neutral-400">
+                Live preview powered by the MoodTunes REST API (<code class="text-[#1DB954]">/api/moods</code>). Pick a mood to inspect tracks:
+              </p>
+            </div>
+            <a
+              id="open-mood-in-app"
+              href="http://localhost:5173/mood"
+              class="inline-flex items-center gap-2 self-start rounded-full border border-[#1DB954]/50 px-4 py-2 text-sm font-semibold text-[#1DB954] hover:bg-[#1DB954]/10 transition focus:outline-none focus:ring-2 focus:ring-[#1DB954]"
+            >
+              Open Full Generator →
+            </a>
+          </div>
+
+          <!-- Mood Selector Buttons Container -->
+          <div
+            id="mood-buttons"
+            class="mt-8 flex flex-wrap gap-3"
+            role="group"
+            aria-label="Mood selector buttons"
+          ></div>
+
+          <!-- Loading State -->
+          <div
+            id="mood-loading"
+            class="mt-8 hidden items-center gap-3 rounded-xl border border-white/10 bg-[#181818] p-6 text-neutral-300"
+            role="status"
+            aria-live="polite"
+          >
+            <div class="h-5 w-5 animate-spin rounded-full border-2 border-[#1DB954] border-t-transparent"></div>
+            <span>Fetching tracks from MoodTunes API...</span>
+          </div>
+
+          <!-- Error State -->
+          <div
+            id="mood-error"
+            class="mt-8 hidden items-center justify-between gap-4 rounded-xl border border-red-500/40 bg-red-950/40 p-5 text-red-200"
+            role="alert"
+          >
+            <p id="mood-error-text" class="text-sm font-medium"></p>
+            <button
+              id="mood-retry-btn"
+              type="button"
+              class="rounded-lg bg-red-500/20 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-500/30 focus:outline-none focus:ring-2 focus:ring-red-400"
+            >
+              Retry
+            </button>
+          </div>
+
+          <!-- Active Mood Header & Audio Preview Notice -->
+          <div id="selected-mood-header" class="mt-8 hidden items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <h3 id="selected-mood-title" class="text-xl font-bold text-white"></h3>
+              <p id="selected-mood-desc" class="text-sm text-neutral-400"></p>
+            </div>
+            <span id="selected-mood-count" class="rounded-full bg-[#242424] px-3 py-1 text-xs font-semibold text-neutral-300"></span>
+          </div>
+
+          <!-- Dynamic Song Cards Grid -->
+          <div
+            id="mood-songs-grid"
+            class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          ></div>
+
+          <!-- Shared hidden audio element for quick landing preview -->
+          <audio id="landing-audio-preview" preload="none"></audio>
+        </div>
+      </section>
+
+      <!-- Contact / Feedback Form -->
+      <section id="feedback" class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-white/10 bg-[#181818] p-6 sm:p-10 shadow-xl">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">Contact &amp; Feedback</h2>
+          <p class="mt-2 text-sm text-neutral-400">
+            Have a mood category idea or feedback on smart playlist generation? Send us a note.
+          </p>
+
+          <form id="feedback-form" novalidate class="mt-8 space-y-5">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="feedback-name" class="block text-sm font-medium text-neutral-200">
+                  Full Name
+                </label>
+                <input
+                  id="feedback-name"
+                  name="name"
+                  type="text"
+                  placeholder="Alex Rivera"
+                  required
+                  class="mt-2 w-full rounded-lg border border-white/15 bg-[#121212] px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#1DB954] focus:outline-none focus:ring-2 focus:ring-[#1DB954]/50"
+                />
+                <p id="error-name" class="mt-1.5 hidden text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="feedback-email" class="block text-sm font-medium text-neutral-200">
+                  Email Address
+                </label>
+                <input
+                  id="feedback-email"
+                  name="email"
+                  type="email"
+                  placeholder="alex@example.com"
+                  required
+                  class="mt-2 w-full rounded-lg border border-white/15 bg-[#121212] px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#1DB954] focus:outline-none focus:ring-2 focus:ring-[#1DB954]/50"
+                />
+                <p id="error-email" class="mt-1.5 hidden text-xs text-red-400" role="alert"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="feedback-message" class="block text-sm font-medium text-neutral-200">
+                Your Feedback
+              </label>
+              <textarea
+                id="feedback-message"
+                name="message"
+                rows="4"
+                placeholder="Tell us which mood playlists or curation tools you love..."
+                required
+                class="mt-2 w-full rounded-lg border border-white/15 bg-[#121212] px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#1DB954] focus:outline-none focus:ring-2 focus:ring-[#1DB954]/50"
+              ></textarea>
+              <p id="error-message" class="mt-1.5 hidden text-xs text-red-400" role="alert"></p>
+            </div>
+
+            <div id="feedback-status" class="hidden rounded-lg p-3.5 text-sm font-medium" role="status" aria-live="polite"></div>
+
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <p class="text-xs text-neutral-500">Client-side validated with accessible inline alerts.</p>
+              <button
+                type="submit"
+                class="rounded-full bg-[#1DB954] px-6 py-2.5 text-sm font-bold text-black hover:bg-[#1ED760] transition focus:outline-none focus:ring-2 focus:ring-white"
+              >
+                Send Feedback
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#121212] py-8">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-neutral-400 sm:flex-row sm:px-6 lg:px-8">
+        <p>&copy; <span id="year-span"></span> MoodTunes. Built with MERN + Tailwind CSS.</p>
+        <div class="flex items-center gap-6">
+          <a href="http://localhost:5173" class="hover:text-[#1DB954] transition">React App</a>
+          <a href="http://localhost:5000/api/health" class="hover:text-[#1DB954] transition">API Status</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

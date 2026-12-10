@@ -1,0 +1,15 @@
+{
+  "name": "moodtunes",
+  "version": "1.0.0",
+  "description": "MoodTunes - Spotify-style MERN music platform with Mood-Based Smart Playlist Generator",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n API,WEB -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
